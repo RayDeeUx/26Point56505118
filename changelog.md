@@ -1,4 +1,6 @@
 # 26Point56505118 Changelog
+## v1.0.3
+- Swap from BetterEdit to Tinker for  `button-empty.png`  texture dependency.
 ## v1.0.2
 - Port to GD 2.2081.
 - Added yellow gravity portal as another visual guide on top of the dash orb.

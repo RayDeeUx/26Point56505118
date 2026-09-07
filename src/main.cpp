@@ -97,7 +97,7 @@ class $modify(MyGJRotationControl, GJRotationControl) {
 		menu->setPosition(0.f, 80.f);
 		menu->setAnchorPoint({.5, .0});
 
-		const std::string& determinedSpriteFrameName = Loader::get()->isModLoaded("hjfod.betteredit") ? "hjfod.betteredit/button-empty.png" : "geode.loader/black-square.png";
+		const std::string& determinedSpriteFrameName = Loader::get()->isModLoaded("alphalaneous.tinker") ? "alphalaneous.tinker/button-empty.png" : "geode.loader/black-square.png";
 
 		ButtonSprite* buttonSpriteCCW = ButtonSprite::create("-=26.56505118", "bigFont.fnt", determinedSpriteFrameName.c_str(), .8f);
 		buttonSpriteCCW->setScale(.65f);
