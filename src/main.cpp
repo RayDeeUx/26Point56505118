@@ -27,10 +27,12 @@ class $modify(MyGJRotationControl, GJRotationControl) {
 	void setRotationTo(const float newAngle, const bool isConst = true) {
 		if (!m_delegate) return;
 		m_delegate->angleChangeBegin();
-		m_delegate->angleChanged(newAngle, true);
+		m_delegate->angleChanged(newAngle, false);
 		m_delegate->angleChangeEnded();
 		this->setThumbValue(newAngle);
+		GJRotationControl::setAngle(newAngle);
 		if (this->m_angleInput) this->m_angleInput->setString(fmt::format("{:.10f}", newAngle));
+		GJRotationControl::finishTouch();
 	}
 	void everyFuckingTick(float) {
 		if (!EditorUI::get()) return;
