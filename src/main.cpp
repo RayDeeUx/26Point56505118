@@ -1,30 +1,9 @@
 #include <Geode/modify/GJRotationControl.hpp>
-#include <Geode/modify/EditorUI.hpp>
 #include <numbers>
 
 using namespace geode::prelude;
 
 #define ARCTAN_ONE_HALF 26.56505117707798935157219372045329467120421429964522102798601631528806582148474061170857381060216472f
-
-class $modify(MyEditorUI, EditorUI) {
-	void toggleEnableRotate(CCObject* sender) {
-		EditorUI::toggleEnableRotate(sender);
-		if (!this->m_rotationControl) return;
-		if (this->m_rotationControl->getChildByID("26-point-56505118-menu"_spr)) {
-			for (CCNode* node : this->m_rotationControl->getChildByID("26-point-56505118-menu"_spr)->getChildrenExt<CCNode*>()) {
-				if (node->getTag() != 20260114 || !exact_cast<CCMenuItemSpriteExtra*>(node) || !node->getChildByType<ButtonSprite>(0)) continue;
-				exact_cast<CCMenuItemSpriteExtra*>(node)->setEnabled(true);
-				auto btn = node->getChildByType<ButtonSprite>(0);
-				btn->setCascadeOpacityEnabled(true);
-				btn->setCascadeColorEnabled(true);
-				btn->setColor({255, 255, 255});
-				btn->setOpacity(255);
-				exact_cast<CCMenuItemSpriteExtra*>(node)->setVisible(true);
-			}
-			this->m_rotationControl->getChildByID("26-point-56505118-menu"_spr)->updateLayout();
-		}
-	}
-};
 
 class $modify(MyGJRotationControl, GJRotationControl) {
 	// stolen from hjfod
@@ -52,19 +31,19 @@ class $modify(MyGJRotationControl, GJRotationControl) {
 		m_delegate->angleChangeEnded();
 		this->setThumbValue(newAngle);
 		if (this->m_angleInput) this->m_angleInput->setString(fmt::format("{:.10f}", newAngle));
-		if (isConst && this->getChildByID("26-point-56505118-menu"_spr)) {
-			for (CCNode* node : this->getChildByID("26-point-56505118-menu"_spr)->getChildrenExt<CCNode*>()) {
-				if (node->getTag() != 20260114 || !exact_cast<CCMenuItemSpriteExtra*>(node) || !node->getChildByType<ButtonSprite>(0)) continue;
-				exact_cast<CCMenuItemSpriteExtra*>(node)->setEnabled(false);
-				auto btn = node->getChildByType<ButtonSprite>(0);
-				btn->setCascadeOpacityEnabled(true);
-				btn->setCascadeColorEnabled(true);
-				btn->setColor({128, 128, 128});
-				btn->setOpacity(128);
-				exact_cast<CCMenuItemSpriteExtra*>(node)->setVisible(false);
-			}
-			this->getChildByID("26-point-56505118-menu"_spr)->updateLayout();
+	}
+	void everyFuckingTick(float) {
+		if (!EditorUI::get()) return;
+		for (CCNode* node : this->getChildByID("26-point-56505118-menu"_spr)->getChildrenExt<CCNode*>()) {
+			if (node->getTag() != 20260114 || !exact_cast<CCMenuItemSpriteExtra*>(node) || !node->getChildByType<ButtonSprite>(0)) continue;
+			const bool qualifiedForConstRot = EditorUI::get()->getSelectedObjects()->count() == 1 && EditorUI::get()->m_selectedObject->getRotation() == 0.f;
+			exact_cast<CCMenuItemSpriteExtra*>(node)->setEnabled(qualifiedForConstRot);
+			exact_cast<CCMenuItemSpriteExtra*>(node)->setVisible(qualifiedForConstRot);
+			auto btn = static_cast<ButtonSprite*>(node->getChildByIndex(0));
+			btn->setCascadeOpacityEnabled(true);
+			btn->setOpacity(qualifiedForConstRot ? 255 : 0);
 		}
+		this->getChildByID("26-point-56505118-menu"_spr)->updateLayout();
 	}
 	void onCWTwentySix(CCObject* sender) {
 		if (!sender || !m_delegate || sender->getTag() != 12102025) return;
@@ -329,7 +308,9 @@ class $modify(MyGJRotationControl, GJRotationControl) {
 
 		menu->setContentWidth(265.f);
 		menu->setLayout(RowLayout::create()->setAutoScale(true)->setCrossAxisOverflow(true)->setGrowCrossAxis(true));
+
 		this->addChild(menu);
+		this->schedule(schedule_selector(MyGJRotationControl::everyFuckingTick));
 
 		return true;
 	}
