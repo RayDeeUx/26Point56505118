@@ -37,8 +37,8 @@ class $modify(MyGJRotationControl, GJRotationControl) {
 	void everyFuckingTick(float) {
 		if (!EditorUI::get()) return;
 		for (CCNode* node : this->getChildByID("26-point-56505118-menu"_spr)->getChildrenExt<CCNode*>()) {
-			if (node->getTag() != 20260114 || !exact_cast<CCMenuItemSpriteExtra*>(node) || !node->getChildByType<ButtonSprite>(0)) continue;
-			const bool qualifiedForConstRot = EditorUI::get()->getSelectedObjects()->count() == 1 && EditorUI::get()->m_selectedObject->getRotation() == 0.f;
+			if (node->getTag() != 20260114 || !exact_cast<CCMenuItemSpriteExtra*>(node) || !EditorUI::get() || !EditorUI::get()->m_selectedObject || !node->getChildByType<ButtonSprite>(0)) continue;
+			const bool qualifiedForConstRot = EditorUI::get()->getSelectedObjects()->count() == 1 && EditorUI::get()->m_selectedObject && EditorUI::get()->m_selectedObject->getRotation() == 0.f;
 			exact_cast<CCMenuItemSpriteExtra*>(node)->setEnabled(qualifiedForConstRot);
 			exact_cast<CCMenuItemSpriteExtra*>(node)->setVisible(qualifiedForConstRot);
 			auto btn = static_cast<ButtonSprite*>(node->getChildByIndex(0));

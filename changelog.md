@@ -1,5 +1,5 @@
 # 26Point56505118 Changelog
-## v1.0.4
+## v1.0.4 and v1.0.5
 - 2.2091 as a game update was a net negative.
 ## v1.0.3
 - Swap from BetterEdit to Tinker for  `button-empty.png`  texture dependency.
